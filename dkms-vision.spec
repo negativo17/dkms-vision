@@ -7,7 +7,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    0^%{date}git%{shortcommit}
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Kernel driver for the Intel Computer Vision System (ICVS)
 License:    GPL-2.0-only
 URL:        https://github.com/intel/vision-drivers
@@ -17,6 +17,8 @@ Source0:    %{url}/archive/%{commit}.tar.gz#/vision-drivers-%{shortcommit}.tar.g
 
 Provides:   %{dkms_name}-kmod = %{version}
 Requires:   dkms
+Requires(post): dkms
+Requires(preun): dkms
 
 %description
 Kernel driver (intel_cvs) for the Intel Computer Vision System (ICVS). It is
@@ -51,5 +53,8 @@ dkms remove -m %{dkms_name} -v %{version} -q --all || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20260507git845d6f8-2
+- Require dkms for the scriptlets.
+
 * Wed Jul 08 2026 Simone Caronni <negativo17@gmail.com> - 0^20260507git845d6f8-1
 - First build.
